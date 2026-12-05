@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Church Announcements</title>
+
+    <style>
+
+/* General page styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f6fb;
+    color: #263445;
+    min-height: 100vh;
+}
+
+.announcement-container {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+/* Header */
+.page-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.back-link {
+    display: inline-block;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 25px;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: #1e40af;
+    transform: translateX(-4px);
+}
+
+.header-icon {
+    width: 75px;
+    height: 75px;
+    background: #2563eb;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    font-size: 30px;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+}
+
+.page-header h1 {
+    font-size: 30px;
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* Announcement card */
+.announcement-card {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e5eaf2;
+}
+
+.announcement-label {
+    display: inline-block;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 9px 15px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin-bottom: 25px;
+}
+
+.announcement-card h2 {
+    color: #172554;
+    font-size: 28px;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.announcement-date {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.announcement-date i {
+    margin-right: 7px;
+    color: #2563eb;
+}
+
+.announcement-divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 20px 0 25px;
+}
+
+/* Announcement message */
+.announcement-message {
+    color: #475569;
+    font-size: 16px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-height: 120px;
+}
+
+/* Footer inside card */
+.announcement-footer {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 35px;
+    padding-top: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.church-signature {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.church-signature i {
+    color: #2563eb;
+    margin-right: 7px;
+}
+
+.home-button {
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.home-button:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+}
+
+/* Page footer */
+footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 30px;
+    padding-bottom: 20px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+
+    .announcement-container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .announcement-card {
+        padding: 22px;
+    }
+
+    .page-header h1 {
+        font-size: 24px;
+    }
+
+    .announcement-card h2 {
+        font-size: 22px;
+    }
+
+    .announcement-message {
+        font-size: 15px;
+    }
+
+    .announcement-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+    </style>
+</head>
+<body>
+
+    
+    <div class="announcement-container">
+
+
+
+            <div class="header-icon">
+                 <i class="fas fa-bullhorn"></i>
+
+            </div>
+            <h1>Church Announcement</h1>
+            <p>Stay informed and connected with our church community.</p>
+        </header>
+
+
+        <!--Announcement Content-->
+        <main class="announcement-card">
+            <div class="announcement-label">
+                 <i class="fas fa-bell"></i>
+                 IMPORTANT ANNOUNCEMENT
+
+            </div>
+            {% for announcement in announcements %}
+
+                <h2>{{announcement.title}}</h2>
+
+
+                <div class="announcement-divider"></div>
+
+                <div class="announcement-message">
+                    {{announcement.message}}
+                </div>
+
+            {% endfor %}
+
+            <div class="announcement-footer">
+                <div class="church-signature">
+                    <i class="fas fa-church"></i>
+                    <span>Church Management System</span>
+
+                </div>
+
+                <a href="/" class="home-button">
+                     <i class="fas fa-home"></i>
+                     Back home
+
+                </a>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Church Management System. All rights reserved.</p>
+        </footer>
+    </div>
+
+
+    </div>
+    
+</body>
+</html>

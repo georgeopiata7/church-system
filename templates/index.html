@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+
+
+.navbar {
+    background-color: #123b78;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h2 {
+    color: white;
+    margin: 0;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.navbar ul li a:hover {
+    color: #d6ff3f;
+}
+
+          
+
+/* General dashboard styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Dashboard heading */
+.dashboard-container h2 {
+    color: #123b78;
+    margin-bottom: 5px;
+}
+
+.dashboard-container p {
+    color: #666;
+}
+
+/* Cards container */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* Individual card */
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: 0.3s;
+}
+
+/* Card hover effect */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Card icons */
+.card-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+/* Card headings */
+.card h3 {
+    color: #123b78;
+    margin-bottom: 10px;
+}
+
+/* Card descriptions */
+.card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Card links */
+.card a {
+    display: inline-block;
+    background-color: #1558b0;
+    color: white;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.card a:hover {
+    background-color: #0d3975;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .cards-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .cards-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.navbar {
+    background-color: #123b78;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.navbar h2 {
+    color: white;
+    margin: 0;
+}
+
+/* Hamburger button */
+.menu-toggle {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* Hide menu options initially */
+.navbar ul {
+    display: none;
+    list-style: none;
+    position: absolute;
+    top: 45px;
+    right: 20px;
+    background-color: #959fad;
+    padding: 15px;
+    margin: 0;
+    border-radius: 5px;
+    min-width: 170px;
+}
+
+/* Show menu when clicked */
+.navbar ul.show {
+    display: block;
+}
+
+.navbar ul li {
+    padding: 10px;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+.navbar ul li a:hover {
+    color: #d6ff3f;
+}
+
+
+    </style>
+    </style>
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+  
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>Church System</h2>
+
+        <!--The 3 menu lines-->
+
+        <button class="menu-toggle" onclick="toggleMenu()"><i class="fa-mosaic fa-solid fa-bars"></i></button>
+
+        <!--Menu option-->
+        <ul id="menu-list">
+            <li><a href="/login">Secretary Login</a></li>
+            <li><a href="/pastor_login">Senior Pastor Login</a></li>
+        </ul>
+
+
+    </nav>
+
+    <script>
+        function toggleMenu(){
+            document.getElementById("menu-list").classList.toggle("show");
+
+        }
+    </script>
+
+    <div class="dashboard-container">
+
+        <h2>Church Management Dashboard</h2>
+        <p>Welcome to our church management system</p>
+
+        <div class="cards-container">
+
+            <!--Announcement card-->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    
+                </div>
+                
+                <h3>Announcement</h3>
+
+                <!--Announcement section-->
+                <section class="Announcements">
+                    <h2>Church Announcement</h2>
+
+                
+
+                    <div class="announcement-card">
+                        
+
+                        <!--View publication date-->
+                        
+                        <a style="
+                        cursor: pointer;
+                        " href="/view_announcement">
+                        View details 
+                         <i class="fas fa-arrow-right"></i>
+
+                        </a>
+                        
+
+
+                    </div>
+                    
+
+                    
+
+                </section>
+
+            
+                
+                
+            </div>
+
+
+            <!--Events card-->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-duotone fa-solid fa-calendar"></i>
+                </div>
+                <h3>Events and Activities</h3>
+                <p>Organize and manage church events and actvities</p>
+                <a href="/view_events">View details  <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+
+            <!--leardership card-->
+
+            <div class="card">
+                <div class="card-icon">
+                <i class="fa-solid fa-users"></i>
+                </div>
+                <h3>Leardership Management</h3>
+                <p>Manage church leaders and there portion</p>
+                <a href="/path_to_view_leaders">View Details  <i class="fas fa-arrow-right"></i></a>
+
+
+            </div>
+
+            <!--Prayer request-->
+
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                <h3>Attendance Management</h3>
+                <p>Record and monitor church attedance</p>
+                <a href="#">View Details  <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!--Contribution card-->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-circle-dollar-to-slot"></i></div>
+                <h3>Contribution and offering</h3>
+                <p>Manage church contribution and offerings</p>
+                <a href="#">View Details  <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+
+    
+
+    </div>
+    
+</body>
+</html>

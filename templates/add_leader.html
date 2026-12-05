@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Church leader</title>
+
+    <style>
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f1f4f9;
+    color: #333;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* Main container */
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Header */
+.header {
+    background: #17365d;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.header h2 {
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+.header p {
+    color: #dce6f2;
+    font-size: 14px;
+}
+
+/* Form */
+form {
+    padding: 35px;
+}
+
+/* Form groups */
+.form-group {
+    margin-bottom: 22px;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #344054;
+    font-size: 14px;
+}
+
+/* Inputs and dropdowns */
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d0d5dd;
+    border-radius: 7px;
+    font-size: 15px;
+    background: #ffffff;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* Focus effect */
+input:focus,
+select:focus {
+    border-color: #17365d;
+    box-shadow: 0 0 0 3px rgba(23, 54, 93, 0.12);
+}
+
+/* Submit button */
+button {
+    width: 100%;
+    padding: 14px;
+    background: #17365d;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Button hover */
+button:hover {
+    background: #24558a;
+}
+
+/* Back button */
+.back-btn {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    padding: 13px;
+    text-decoration: none;
+    border: 1px solid #17365d;
+    border-radius: 7px;
+    color: #17365d;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Back button hover */
+.back-btn:hover {
+    background: #f0f4f8;
+}
+
+/* Mobile responsive design */
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    form {
+        padding: 22px;
+    }
+
+    .header h2 {
+        font-size: 23px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Register church leader</h2>
+            <p>Enter details of the new church leader below.</p>
+        </div>
+
+        <form action="/add_new_leader" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="">Full Name</label>
+                <input type="text" name="full_name" id="full_name" placeholder="Enter leader's full name" required>
+                <br><br>
+
+
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" placeholder="example.   georgelee@gmail.com" required>
+                <br><br>
+            </div>
+
+
+            <div class="form-group">
+                <label for="phone">Contact</label>
+                <input type="tel" id="phone" name="phone" placeholder="e.g  0707688964" required>
+                <br><br>
+
+            </div>
+            <div class="form-group">
+                <label for="position">Leadership position</label>
+                <input type="text" name="position" id="position" placeholder="e.g   Elder, Secretary, Tresurer..." required >
+                <br><br>
+            </div>
+
+
+            <div class="form-group">
+                <label for="department">Department</label>
+                <input type="text" name="department" id="department" placeholder="e.g   Praise and worship, Youth, Users" required>
+                <br><br>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select name="gender" id="gender" required>
+
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="photo">Upload leader's photograph</label>
+                <input type="file" name="photo" id="photo" accept="image/png, image/jpeg, image/webpeg">
+                <small>Allowed formats: JPEG, JPG, PNG and WEBP.</small>
+            </div>
+
+            <button type="submit">Save Leader</button>
+            <a href="Back to Dashboard"></a>
+        </form>
+    </div>
+
+
+    
+</body>
+</html>
